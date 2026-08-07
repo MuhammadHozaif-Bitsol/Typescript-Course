@@ -5,7 +5,7 @@ type Pizza = {
 type Order = {
   id: number;
   pizza: Pizza;
-  status: string;
+  status: "ordered" | "completed";
 };
 const menu = [
   { name: "Margherita", price: 8 },
@@ -16,7 +16,7 @@ const menu = [
 
 let cashInRegister = 100;
 let nextOrderId = 1;
-const orderQueue: Order[] = [];
+const orderHistory: Order[] = [];
 
 function addNewPizza(pizzaObj: Pizza) {
   menu.push(pizzaObj);
@@ -35,12 +35,12 @@ function placeOrder(pizzaName: string) {
     pizza: selectedPizza,
     status: "ordered",
   };
-  orderQueue.push(newOrder);
+  orderHistory.push(newOrder);
   return newOrder;
 }
 
 function completeOrder(orderId: Number) {
-  const order = orderQueue.find((order) => order.id === orderId);
+  const order = orderHistory.find((order) => order.id === orderId);
   if (!order) {
     console.error(`${order} does not exist`);
     return;
@@ -58,4 +58,4 @@ completeOrder(1);
 
 console.log("Menu:", menu);
 console.log("Cash in register:", cashInRegister);
-console.log("Order queue:", orderQueue);
+console.log("Order queue:", orderHistory);
