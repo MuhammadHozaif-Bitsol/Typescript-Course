@@ -1,12 +1,13 @@
+type Address = {
+  city: string;
+  zipCode: number;
+  country: string;
+};
 type Person = {
   name: string;
   age: number;
   isStudent: boolean;
-  address: {
-    city: string;
-    zipCode: number;
-    country: string;
-  };
+  address: Address;
 };
 let person1: Person = {
   name: "ali",
@@ -28,3 +29,4 @@ let person2: Person = {
     country: "Pakistan",
   },
 };
+let persons: Person[] = [person1, person2];
