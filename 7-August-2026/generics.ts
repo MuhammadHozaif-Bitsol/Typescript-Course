@@ -10,7 +10,7 @@ const voters = [
   { name: "Bob", age: 77 },
 ];
 function getLastItem<Type>(array: Type[]): Type | undefined {
-  array[array.length - 1];
+  return array[array.length - 1];
 }
 getLastItem(gameScores);
 getLastItem(favoriteThings);
