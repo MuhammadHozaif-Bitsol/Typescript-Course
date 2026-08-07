@@ -4,4 +4,4 @@ let isStudent: boolean = false;
 //Unions
 type UserRoles = "guest" | "admin" | "normal";
 let myRole: UserRoles = "admin";
-let users: UserRoles[] = ["admin", "guest", "normal"];
+let userRoles: UserRoles[] = ["admin", "guest", "normal"];
